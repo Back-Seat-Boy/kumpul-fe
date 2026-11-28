@@ -962,7 +962,7 @@ export const EventDetailPage = () => {
             <div>
               <h1 className="text-xl font-bold text-gray-900">{event.title}</h1>
               {event.description && (
-                <p className="text-sm text-gray-500 mt-1 break-all">
+                <p className="text-sm text-gray-500 mt-1 whitespace-pre-line break-words">
                   {renderLinkifiedText(event.description)}
                 </p>
               )}
