@@ -99,3 +99,36 @@ body {
     transform: translateY(-1px);
   }
 }
+
+/* Ngaso Cup II banner (HomePage) — auto-removed in code on 26 Dec 2026 */
+.ngaso-banner {
+  background: linear-gradient(110deg, #14532d 0%, #166534 45%, #15803d 70%, #14532d 100%);
+  background-size: 200% 100%;
+  animation: ngaso-gradient 6s ease-in-out infinite;
+}
+.ngaso-banner-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 62%);
+  transform: translateX(-120%);
+  animation: ngaso-sheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.ngaso-float {
+  animation: ngaso-float 3s ease-in-out infinite;
+}
+@keyframes ngaso-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes ngaso-sheen {
+  0%, 55% { transform: translateX(-120%); }
+  90%, 100% { transform: translateX(120%); }
+}
+@keyframes ngaso-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ngaso-banner, .ngaso-banner-sheen, .ngaso-float { animation: none; }
+}
