@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Plus, Calendar, Search, ChevronLeft, ChevronRight, X, Trophy, Sparkles, ArrowRight, MapPin, CalendarDays } from "lucide-react";
+import { Plus, Calendar, Search, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { NGASO_LOGO_SRC } from "../assets/ngaso-cup-ii-logo";
 import { useEvents } from "../hooks/useEvents";
 import { useAuthStore } from "../store/authStore";
 import { EventCard } from "../components/event/EventCard";
@@ -117,41 +118,21 @@ export const HomePage = () => {
 
   return (
     <div className="space-y-5">
-      {/* Ngaso Cup II banner (auto-removed 26 Dec 2026) */}
+      {/* Ngaso Cup II banner: logo + button (auto-removed 26 Dec 2026) */}
       {new Date() < NGASO_BANNER_UNTIL && (
-        <Link
-          to={NGASO_EVENT_PATH}
-          aria-label="Open the Ngaso Cup II event"
-          className="ngaso-banner group relative block overflow-hidden rounded-2xl shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
-        >
-          <span className="ngaso-banner-sheen" aria-hidden="true" />
-          <span className="relative flex items-center gap-4 px-5 py-4 sm:px-6">
-            <span className="ngaso-float hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/40">
-              <Trophy className="h-6 w-6 text-amber-300" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                Featured Tournament
-              </span>
-              <span className="mt-0.5 block truncate text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                NGASO CUP II
-              </span>
-              <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-emerald-50/90 sm:text-sm">
-                <span className="inline-flex items-center gap-1">
-                  <CalendarDays className="h-3.5 w-3.5" /> Sunday, 20 Dec 2026
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" /> GOR PPA Jatiasih, Bekasi
-                </span>
-              </span>
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-sm font-bold text-emerald-950 shadow transition-transform duration-200 group-hover:scale-105">
-              View event
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </span>
-          </span>
-        </Link>
+        <div className="surface-card flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+          <img
+            src={NGASO_LOGO_SRC}
+            alt="Ngaso Cup II"
+            className="h-14 w-auto sm:h-16"
+          />
+          <Link
+            to={NGASO_EVENT_PATH}
+            className="inline-flex shrink-0 items-center rounded-full bg-green-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-green-700"
+          >
+            View event
+          </Link>
+        </div>
       )}
 
       {/* Header */}
