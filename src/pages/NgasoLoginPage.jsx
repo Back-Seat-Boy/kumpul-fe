@@ -3,10 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import api from "../api/axios";
 
 // Never redirect a sign-in code to a URL supplied by the caller.
-const production = "https://ngasocup.kumpul.site/test/submit/";
+const production = "https://ngasocup.kumpul.site/submit/";
 const previews = new Map([
-  ["localhost", "http://localhost:8074/test/submit/"],
-  ["127.0.0.1", "http://127.0.0.1:8074/test/submit/"],
+  ["localhost", "http://localhost:8074/submit/"],
+  ["127.0.0.1", "http://127.0.0.1:8074/submit/"],
 ]);
 
 export function NgasoLoginPage() {
