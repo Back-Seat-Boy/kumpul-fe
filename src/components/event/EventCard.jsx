@@ -4,7 +4,14 @@ import { EventStatusBadge } from "./EventStatusBadge";
 import { Avatar } from "../ui/Avatar";
 import { formatDate } from "../../utils/format";
 
-export const EventCard = ({ event, hideCreatorInfo = false }) => {
+const MY_STATUS_PILLS = {
+  paid: { label: "You · Paid", className: "border-green-200 bg-green-50 text-green-700" },
+  pending: { label: "You · Pending", className: "border-amber-200 bg-amber-50 text-amber-700" },
+};
+
+export const EventCard = ({ event, hideCreatorInfo = false, showMyStatus = false }) => {
+  // Confirmed/Cancelled get no pill: the event badge already says it.
+  const myStatusPill = showMyStatus ? MY_STATUS_PILLS[event.my_status] : null;
   // Status-specific rendering
   const renderStatusInfo = () => {
     switch (event.status) {
@@ -131,7 +138,16 @@ export const EventCard = ({ event, hideCreatorInfo = false }) => {
     >
       <div className="flex items-start justify-between gap-3 mb-2">
         <h3 className="font-semibold text-gray-900 line-clamp-1">{event.title}</h3>
-        <EventStatusBadge status={event.status} />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <EventStatusBadge status={event.status} />
+          {myStatusPill && (
+            <span
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${myStatusPill.className}`}
+            >
+              {myStatusPill.label}
+            </span>
+          )}
+        </div>
       </div>
 
       {event.visibility && (
