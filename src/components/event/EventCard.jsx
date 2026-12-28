@@ -6,7 +6,10 @@ import { formatDate } from "../../utils/format";
 
 const MY_STATUS_PILLS = {
   paid: { label: "You · Paid", className: "border-green-200 bg-green-50 text-green-700" },
-  pending: { label: "You · Pending", className: "border-amber-200 bg-amber-50 text-amber-700" },
+  unpaid: { label: "You · Unpaid", className: "border-gray-200 bg-gray-50 text-gray-600" },
+  claimed: { label: "You · Claimed", className: "border-amber-200 bg-amber-50 text-amber-700" },
+  // Old backend merged unpaid+claimed into "pending".
+  pending: { label: "You · Unpaid", className: "border-gray-200 bg-gray-50 text-gray-600" },
 };
 
 export const EventCard = ({ event, hideCreatorInfo = false, showMyStatus = false }) => {

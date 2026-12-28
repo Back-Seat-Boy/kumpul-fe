@@ -32,12 +32,20 @@ const MY_STATUS_FILTERS = [
     emptyDescription: "Events you have paid for will appear here.",
   },
   {
-    value: "pending",
-    label: "Pending",
+    value: "unpaid",
+    label: "Unpaid",
+    dotClass: "bg-gray-400",
+    activeClass: "border-gray-400 bg-gray-100 text-gray-800",
+    emptyTitle: "Nothing unpaid",
+    emptyDescription: "You're all paid up. Events awaiting your payment will appear here.",
+  },
+  {
+    value: "claimed",
+    label: "Claimed",
     dotClass: "bg-amber-500",
     activeClass: "border-amber-500 bg-amber-100 text-amber-800",
-    emptyTitle: "Nothing pending",
-    emptyDescription: "You're all paid up. Events awaiting payment will appear here.",
+    emptyTitle: "Nothing claimed",
+    emptyDescription: "Payments you have claimed and are awaiting confirmation will appear here.",
   },
   {
     value: "confirmed",
@@ -66,7 +74,9 @@ export const UserEventsPage = () => {
 
   const activeTab =
     searchParams.get("tab") === "participated" ? "participated" : "created";
-  const rawStatus = searchParams.get("status") || "all";
+  // "pending" was the merged unpaid+claimed bucket before the split.
+  const rawParam = searchParams.get("status") || "all";
+  const rawStatus = rawParam === "pending" ? "unpaid" : rawParam;
   const activeStatus = MY_STATUS_FILTERS.some((f) => f.value === rawStatus)
     ? rawStatus
     : "all";
@@ -110,8 +120,9 @@ export const UserEventsPage = () => {
   const statusCounts = useMemo(() => {
     const counts = { all: participatedEvents.length };
     for (const event of participatedEvents) {
-      if (event.my_status) {
-        counts[event.my_status] = (counts[event.my_status] || 0) + 1;
+      const status = event.my_status === "pending" ? "unpaid" : event.my_status;
+      if (status) {
+        counts[status] = (counts[status] || 0) + 1;
       }
     }
     return counts;
@@ -121,7 +132,11 @@ export const UserEventsPage = () => {
     activeTab === "created"
       ? createdEvents
       : showStatusFilter && activeStatus !== "all"
-        ? participatedEvents.filter((event) => event.my_status === activeStatus)
+        ? participatedEvents.filter(
+          (event) =>
+            (event.my_status === "pending" ? "unpaid" : event.my_status) ===
+            activeStatus,
+        )
         : participatedEvents;
 
   const activeFilter = MY_STATUS_FILTERS.find((f) => f.value === activeStatus);
@@ -204,7 +219,7 @@ export const UserEventsPage = () => {
           <div
             role="radiogroup"
             aria-label="Filter by my status"
-            className="mt-3.5 flex flex-wrap gap-2"
+            className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2"
           >
             {MY_STATUS_FILTERS.map((filter, index) => {
               const isActive = filter.value === activeStatus;
@@ -220,7 +235,7 @@ export const UserEventsPage = () => {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setStatus(filter.value)}
                   onKeyDown={(event) => onChipKeyDown(event, index)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a49] focus-visible:ring-offset-1 ${
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-3.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a49] focus-visible:ring-offset-1 ${
                     isActive
                       ? filter.activeClass
                       : "border-[#d8e5dc] bg-white text-gray-700 hover:border-[#b9d2c2] hover:bg-[#f5f7f5]"
